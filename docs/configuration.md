@@ -43,7 +43,7 @@ The application source is cloned from OpenRTMP during the image build. This bran
 
 ```text
 ARG LIBRTMP2_SERVER_REPO=https://github.com/OpenRTMP/librtmp2-server.git
-ARG LIBRTMP2_SERVER_REF=v0.9.2
+ARG LIBRTMP2_SERVER_REF=v0.10.0
 ```
 
 From the cloned repository root:
