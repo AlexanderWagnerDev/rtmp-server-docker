@@ -35,6 +35,9 @@ RUN adduser -D -H -s /sbin/nologin openrtmp && \
 
 ENV LRTMP2_DB=/data/server.db
 
+# The server reads .env from its working directory.
+WORKDIR /etc/librtmp2-server
+
 USER openrtmp
 
 EXPOSE 1935/tcp 8080/tcp
