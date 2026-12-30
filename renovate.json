@@ -127,15 +127,29 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "librtmp2-server ref default of the Dockerfile build ARG",
+      "description": "librtmp2-server ref default of the Dockerfile build ARG and its copy in the docs",
       "managerFilePatterns": [
-        "/(^|/)Dockerfile[^/]*$/"
+        "/(^|/)Dockerfile[^/]*$/",
+        "/^docs/configuration\\.md$/"
       ],
       "matchStrings": [
         "ARG LIBRTMP2_SERVER_REF=(?<currentValue>v[\\d.]+)"
       ],
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "OpenRTMP/librtmp2-server",
+      "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "librtmp2-server-panel ref the Compose validation checks out",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/validate-compose\\.yml$/"
+      ],
+      "matchStrings": [
+        "repository: OpenRTMP/librtmp2-server-panel\\s+ref: (?<currentValue>v[\\d.]+)"
+      ],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "OpenRTMP/librtmp2-server-panel",
       "versioningTemplate": "semver-coerced"
     }
   ]
