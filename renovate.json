@@ -84,30 +84,56 @@
     },
     {
       "description": "Branch alpha follows the alpha channel of rtmp-server and the beta panel",
-      "matchBaseBranches": ["alpha"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["alexanderwagnerdev/rtmp-server"],
+      "matchBaseBranches": [
+        "alpha"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "alexanderwagnerdev/rtmp-server"
+      ],
       "allowedVersions": "/^alpha$/"
     },
     {
       "description": "Branch alpha follows the alpha channel of rtmp-server and the beta panel",
-      "matchBaseBranches": ["alpha"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["alexanderwagnerdev/rtmppanel"],
+      "matchBaseBranches": [
+        "alpha"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "alexanderwagnerdev/rtmppanel"
+      ],
       "allowedVersions": "/^beta$/"
     },
     {
       "description": "Branch beta follows the beta channel of rtmp-server and rtmppanel",
-      "matchBaseBranches": ["beta"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["alexanderwagnerdev/rtmp-server", "alexanderwagnerdev/rtmppanel"],
+      "matchBaseBranches": [
+        "beta"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "alexanderwagnerdev/rtmp-server",
+        "alexanderwagnerdev/rtmppanel"
+      ],
       "allowedVersions": "/^beta$/"
     },
     {
       "description": "Branch own follows the own channel of rtmp-server and rtmppanel",
-      "matchBaseBranches": ["own"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["alexanderwagnerdev/rtmp-server", "alexanderwagnerdev/rtmppanel"],
+      "matchBaseBranches": [
+        "own"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "alexanderwagnerdev/rtmp-server",
+        "alexanderwagnerdev/rtmppanel"
+      ],
       "allowedVersions": "/^own$/"
     },
     {
@@ -122,6 +148,14 @@
       "minimumReleaseAge": "0 days",
       "minimumReleaseAgeBehaviour": "timestamp-optional",
       "prCreation": "immediate"
+    },
+    {
+      "description": "Keep the rumdl installer action and native binary version together",
+      "matchPackageNames": [
+        "rvben/rumdl"
+      ],
+      "groupName": "rumdl",
+      "automerge": false
     }
   ],
   "customManagers": [
@@ -151,6 +185,20 @@
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "OpenRTMP/librtmp2-server-panel",
       "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "Pinned rumdl binary version in the selected branch",
+      "managerFilePatterns": [
+        "/^\\.github\\/markdown-tools\\/rumdl-version\\.txt$/"
+      ],
+      "matchStrings": [
+        "(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "rvben/rumdl",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "semver"
     }
   ]
 }
