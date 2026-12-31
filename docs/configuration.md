@@ -66,7 +66,7 @@ configured upstream revision:
 
 ```text
 ARG LIBRTMP2_SERVER_REPO=https://github.com/OpenRTMP/librtmp2-server.git
-ARG LIBRTMP2_SERVER_REF=v0.10.0
+ARG LIBRTMP2_SERVER_REF=v0.11.0
 ```
 
 From the cloned repository root:
