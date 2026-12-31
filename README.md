@@ -5,7 +5,8 @@
 
 OpenRTMP/librtmp2-server packaged for Docker, with an optional RTMPPanel in the Compose stack.
 
-Branch: **alpha** · Server image: `alexanderwagnerdev/rtmp-server:alpha` · Panel image: `alexanderwagnerdev/rtmppanel:beta`.
+Branch: **alpha** · Server image: `alexanderwagnerdev/rtmp-server:alpha` · Panel image:
+`alexanderwagnerdev/rtmppanel:beta`.
 
 This server branch has no matching alpha panel branch; its Compose stack uses `rtmppanel:beta`.
 
@@ -18,7 +19,9 @@ This server branch has no matching alpha panel branch; its Compose stack uses `r
 
 ## 🚀 Quick Start
 
-The [stream-relay-installer](https://github.com/AlexanderWagnerDev/stream-relay-installer/tree/beta) offers guided setup and service management. Docker Engine 20.10+ and Docker Compose v2 are required for the examples. The Compose file starts the RTMP server and its management panel together.
+The [stream-relay-installer](https://github.com/AlexanderWagnerDev/stream-relay-installer/tree/beta)
+offers guided setup and service management. Docker Engine 20.10+ and Docker Compose v2 are required
+for the examples. The Compose file starts the RTMP server and its management panel together.
 
 ### Docker Compose
 
@@ -36,7 +39,9 @@ Panel: `http://localhost:8001`. Backend health: `http://localhost:8090/api/v1/he
 
 ## 📖 Usage
 
-Create streams in RTMPPanel and copy the provided publish, playback and statistics URLs. Publishing and playback keys may differ. The default application is `live`; freely chosen nginx `/publish/key` URLs do not create streams.
+Create streams in RTMPPanel and copy the provided publish, playback and statistics URLs. Publishing
+and playback keys may differ. The default application is `live`; freely chosen nginx `/publish/key`
+URLs do not create streams.
 
 ```bash
 docker compose ps
@@ -45,17 +50,20 @@ docker compose logs -f rtmp-server
 
 ## 🔌 Ports
 
-| Service | Host | Container | Protocol |
-| --- | --- | --- | --- |
-| RTMP | 1935 | 1935 | TCP |
-| RTMP API | 8090 | 8080 | TCP |
-| RTMPPanel | 8001 | 8000 | TCP |
+| Service   | Host | Container | Protocol |
+| --------- | ---- | --------- | -------- |
+| RTMP      | 1935 | 1935      | TCP      |
+| RTMP API  | 8090 | 8080      | TCP      |
+| RTMPPanel | 8001 | 8000      | TCP      |
 
 The panel reaches the API over the shared Compose network.
 
 ## ⚙️ Configuration and storage
 
-See [configuration](docs/configuration.md) for all environment settings, networking, storage and troubleshooting, and [migration](docs/migration.md) for the nginx transition. Copy `.env.example`, generate credentials, and keep `.env` and volume backups private. The panel `SECRET_KEY` must stay unchanged across updates.
+See [configuration](docs/configuration.md) for all environment settings, networking, storage and
+troubleshooting, and [migration](docs/migration.md) for the nginx transition. Copy `.env.example`,
+generate credentials, and keep `.env` and volume backups private. The panel `SECRET_KEY` must stay
+unchanged across updates.
 
 ## 🔄 Updates
 
@@ -64,7 +72,9 @@ docker compose pull
 docker compose up -d
 ```
 
-Retain the same Compose project name, `.env` and named volumes. Do not combine a Compose deployment with a shell-installer deployment using the same names/ports. `docker compose down -v` deletes stored data.
+Retain the same Compose project name, `.env` and named volumes. Do not combine a Compose deployment
+with a shell-installer deployment using the same names/ports. `docker compose down -v` deletes
+stored data.
 
 ## 📦 Built With / Related Projects
 
@@ -81,24 +91,34 @@ See [LICENSE](LICENSE). Upstream components retain their respective licenses.
 
 ---
 
-# 🎥 OpenRTMP Docker Server (Deutsch)
+## 🎥 OpenRTMP Docker Server (Deutsch)
 
-Branch **alpha**: OpenRTMP-Server mit RTMPPanel, persistenten Daten und konfigurierbarer Anmeldung. Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei, Umgebungsbeispiel, Konfiguration, Fehlerbehebung und Projektlinks.
+Branch **alpha**: OpenRTMP-Server mit RTMPPanel, persistenten Daten und konfigurierbarer Anmeldung.
+Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei, Umgebungsbeispiel, Konfiguration,
+Fehlerbehebung und Projektlinks.
 
-## 🚀 Schnellstart
+### 🚀 Schnellstart
 
-Den oben gezeigten Branch klonen, `.env.example` nach `.env` kopieren und API-Token, festen `SECRET_KEY`, Passwort und öffentliche Domain eintragen. API-Token und Secret mit jeweils einem eigenen Aufruf von `openssl rand -hex 32` erzeugen. Danach `docker compose config --quiet` und `docker compose up -d` ausführen.
+Den oben gezeigten Branch klonen, `.env.example` nach `.env` kopieren und API-Token, festen
+`SECRET_KEY`, Passwort und öffentliche Domain eintragen. API-Token und Secret mit jeweils einem
+eigenen Aufruf von `openssl rand -hex 32` erzeugen. Danach `docker compose config --quiet` und
+`docker compose up -d` ausführen.
 
-Die Compose-Datei startet Server und Panel gemeinsam; das Panel erreicht den Server intern über `rtmp-server:8080`.
+Die Compose-Datei startet Server und Panel gemeinsam; das Panel erreicht den Server intern über
+`rtmp-server:8080`.
 
-## 📖 Verwendung und Konfiguration
+### 📖 Verwendung und Konfiguration
 
-Das Panel läuft standardmäßig auf Port **8001**, die RTMP-API auf **8090**, RTMP auf **1935**. Streams im Panel anlegen und die dort angezeigten Sende-, Wiedergabe- und Statistik-URLs verwenden. Sende- und Wiedergabe-Keys können verschieden sein.
+Das Panel läuft standardmäßig auf Port **8001**, die RTMP-API auf **8090**, RTMP auf **1935**.
+Streams im Panel anlegen und die dort angezeigten Sende-, Wiedergabe- und Statistik-URLs verwenden.
+Sende- und Wiedergabe-Keys können verschieden sein.
 
 [Konfiguration und Fehlerbehebung](docs/configuration.md) · [Migration von nginx](docs/migration.md)
 
-Bei Updates `.env`, denselben Compose-Projektnamen, Datenvolumes und den festen `SECRET_KEY` behalten. `docker compose down -v` löscht Daten. Den interaktiven Installer und Compose als getrennte Installationswege behandeln; beim Wechsel Daten ausdrücklich migrieren.
+Bei Updates `.env`, denselben Compose-Projektnamen, Datenvolumes und den festen `SECRET_KEY`
+behalten. `docker compose down -v` löscht Daten. Den interaktiven Installer und Compose als
+getrennte Installationswege behandeln; beim Wechsel Daten ausdrücklich migrieren.
 
-## 📄 Lizenz
+### 📄 Lizenz
 
 Details siehe [LICENSE](LICENSE).
