@@ -99,8 +99,8 @@ Anmeldung zusätzlich `ALLOW_INSECURE_NO_LOGIN=1` setzen.
 
 ## High-capacity server defaults
 
-The image sets 10,000 RTMP connections (including per-address and pending TLS caps),
-65,536 open HTTP connections, 10,000 API/default HTTP requests per 10-second window,
-unlimited stats requests, and a 1 MiB HTTP body limit. These are configuration ceilings,
-not guaranteed capacity; size the host and file descriptor limit accordingly. A mounted
-server `.env` or the corresponding `LRTMP2_*` environment variables can override them.
+The image sets 10,000 RTMP connections (including per-address and pending TLS caps), 65,536 open
+HTTP connections, 10,000 API/default HTTP requests per 10-second window, unlimited stats requests,
+and a 1 MiB HTTP body limit. These are configuration ceilings, not guaranteed capacity; size the
+host and file descriptor limit accordingly. A mounted server `.env` or the corresponding `LRTMP2_*`
+environment variables can override them.
